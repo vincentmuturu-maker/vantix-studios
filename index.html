@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#080d19">
+    <meta name="description" content="Vantix Studios brings together publishing, online shopping, digital products and creative ideas.">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Vantix Studios">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./icons/icon-192.png" type="image/png">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
     <title>Vantix Studios | Create. Publish. Inspire.</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -17,7 +25,9 @@
         .hero h1 { font-size: clamp(36px, 6vw, 65px); max-width: 750px; line-height: 1.15; margin-bottom: 22px; }
         .hero h1 span { color: #e8b84b; }
         .hero p { max-width: 600px; color: #c3ccdc; font-size: 17px; }
-        .btn { display: inline-block; background: #e8b84b; color: #080d19; padding: 13px 24px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 25px; width: fit-content; }
+        .btn { display: inline-block; background: #e8b84b; color: #080d19; padding: 13px 24px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 25px; width: fit-content; border: 0; cursor: pointer; font-size: 15px; }
+        .install-btn { display: none; margin: 12px 0 0 7%; }
+        .install-note { color: #c3ccdc; font-size: 13px; margin: 8px 7% 0; }
         .section { padding: 75px 8%; text-align: center; }
         .section h2 { color: #e8b84b; font-size: 30px; margin-bottom: 12px; }
         .intro { color: #aeb9cc; margin-bottom: 35px; }
@@ -30,10 +40,12 @@
         .about { background: #101827; }
         footer { padding: 35px 8%; text-align: center; color: #9ba8bc; border-top: 1px solid #293951; }
         @media(max-width: 700px) {
-            header { flex-direction: column; gap: 18px; }
-            nav { flex-wrap: wrap; justify-content: center; }
-            .hero { padding: 75px 7%; }
+            header { flex-direction: column; gap: 18px; padding: 20px 5%; }
+            nav { flex-wrap: wrap; justify-content: center; gap: 14px 18px; }
+            nav a { font-size: 13px; }
+            .hero { padding: 75px 7%; min-height: 420px; }
             .section { padding: 55px 7%; }
+            .install-btn { margin-left: 7%; }
         }
     </style>
 </head>
@@ -49,6 +61,9 @@
         <a href="#about">About</a>
     </nav>
 </header>
+
+<button id="installButton" class="btn install-btn" type="button">Install Vantix Studios</button>
+<p id="installNote" class="install-note" aria-live="polite"></p>
 
 <section class="hero" id="home">
     <h1>Welcome to <span>Vantix Studios</span></h1>
@@ -123,5 +138,43 @@
     <p>Dream Big. Create More.</p>
 </footer>
 
+<script>
+    // Register the service worker so the app can cache its main files for offline use.
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+            navigator.serviceWorker.register("./sw.js").catch(function (error) {
+                console.error("Service worker registration failed:", error);
+            });
+        });
+    }
+
+    // Show the install button only when the browser says installation is available.
+    let deferredInstallPrompt;
+    const installButton = document.getElementById("installButton");
+    const installNote = document.getElementById("installNote");
+
+    window.addEventListener("beforeinstallprompt", function (event) {
+        event.preventDefault();
+        deferredInstallPrompt = event;
+        installButton.style.display = "inline-block";
+        installNote.textContent = "Install Vantix Studios on your device.";
+    });
+
+    installButton.addEventListener("click", async function () {
+        if (!deferredInstallPrompt) {
+            installNote.textContent = "To install, use your browser menu and choose Install app or Add to Home screen.";
+            return;
+        }
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        installButton.style.display = "none";
+    });
+
+    window.addEventListener("appinstalled", function () {
+        installButton.style.display = "none";
+        installNote.textContent = "Vantix Studios has been installed. Welcome!";
+    });
+</script>
 </body>
 </html>
