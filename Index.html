@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080d19">
+    <title>Vantix Studios | Create. Publish. Inspire.</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #080d19; color: #ffffff; line-height: 1.6; }
+        header { display: flex; justify-content: space-between; align-items: center; padding: 22px 7%; background: #101827; border-bottom: 1px solid #26334a; }
+        .logo { color: #e8b84b; font-size: 23px; font-weight: bold; letter-spacing: 2px; }
+        nav { display: flex; gap: 22px; }
+        nav a { color: white; text-decoration: none; font-size: 14px; }
+        nav a:hover { color: #e8b84b; }
+        .hero { padding: 110px 8%; min-height: 480px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(120deg, #080d19, #172a49); }
+        .hero h1 { font-size: clamp(36px, 6vw, 65px); max-width: 750px; line-height: 1.15; margin-bottom: 22px; }
+        .hero h1 span { color: #e8b84b; }
+        .hero p { max-width: 600px; color: #c3ccdc; font-size: 17px; }
+        .btn { display: inline-block; background: #e8b84b; color: #080d19; padding: 13px 24px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 25px; width: fit-content; }
+        .section { padding: 75px 8%; text-align: center; }
+        .section h2 { color: #e8b84b; font-size: 30px; margin-bottom: 12px; }
+        .intro { color: #aeb9cc; margin-bottom: 35px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px; margin-top: 30px; }
+        .card { background: #131e30; border: 1px solid #293951; padding: 30px 22px; border-radius: 10px; text-align: left; transition: 0.2s; }
+        .card:hover { transform: translateY(-5px); border-color: #e8b84b; }
+        .card h3 { color: #e8b84b; margin-bottom: 12px; }
+        .card p { color: #b8c2d2; font-size: 14px; }
+        .card a { display: inline-block; margin-top: 18px; color: #e8b84b; text-decoration: none; }
+        .about { background: #101827; }
+        footer { padding: 35px 8%; text-align: center; color: #9ba8bc; border-top: 1px solid #293951; }
+        @media(max-width: 700px) {
+            header { flex-direction: column; gap: 18px; }
+            nav { flex-wrap: wrap; justify-content: center; }
+            .hero { padding: 75px 7%; }
+            .section { padding: 55px 7%; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">VANTIX STUDIOS</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#publishing">Publishing</a>
+        <a href="#store">Store</a>
+        <a href="#social">Social Media</a>
+        <a href="#about">About</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Welcome to <span>Vantix Studios</span></h1>
+    <p>A creative digital brand bringing together publishing, online shopping, digital products and creative ideas under one platform.</p>
+    <a href="#publishing" class="btn">Explore Vantix Studios</a>
+</section>
+
+<section class="section" id="publishing">
+    <h2>Our Publishing</h2>
+    <p class="intro">Discover our books and creative publications.</p>
+    <div class="grid">
+        <div class="card">
+            <h3>The First 30 Days</h3>
+            <p>A practical Beginners guide to building better money habits by Alex M. Rivers. Only $2.99 on Kindle.</p>
+            <a href="https://www.amazon.com/dp/B0HCP53HF3" target="_blank" rel="noopener">Discover Book →</a>
+        </div>
+        <div class="card">
+            <h3>The Hidden Wonders of Nature</h3>
+            <p>Discovering the Extraordinary Secrets of Life on Earth by Vantix Studios. Only $2.99 on Kindle.</p>
+            <a href="https://www.amazon.com/dp/B0HTZVJ59T" target="_blank" rel="noopener">Discover Book →</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="store">
+    <h2>Our Online Store</h2>
+    <p class="intro">Discover products from Vantix Studios.</p>
+    <div class="grid">
+        <div class="card">
+            <h3>Big Cartel</h3>
+            <p>Visit our online shopping store and explore our products.</p>
+            <a href="https://vincentmuturi694.bigcartel.com" target="_blank" rel="noopener">Visit Our Store →</a>
+        </div>
+        <div class="card">
+            <h3>Jumia Deals</h3>
+            <p>Shop top deals on Jumia - phones, electronics and more at the best prices in Kenya.</p>
+            <a href="https://jforce.jumia.co.ke/s/gFUhLMj" target="_blank" rel="noopener">Shop on Jumia →</a>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="social">
+    <h2>Find Us Online</h2>
+    <p class="intro">Follow our journey across digital platforms.</p>
+    <div class="grid">
+        <div class="card">
+            <h3>Instagram</h3>
+            <p>Our brand updates and creative content.</p>
+            <a href="https://www.instagram.com/vi.nny9769" target="_blank" rel="noopener">Follow Us →</a>
+        </div>
+        <div class="card">
+            <h3>Pinterest</h3>
+            <p>Discover our ideas, designs and publications.</p>
+            <a href="https://pin.it/75fBcm3M5" target="_blank" rel="noopener">Explore Pinterest →</a>
+        </div>
+        <div class="card">
+            <h3>YouTube</h3>
+            <p>Watch our videos and creative projects.</p>
+            <a href="https://youtube.com/@vincentmuturi6563" target="_blank" rel="noopener">Visit Channel →</a>
+        </div>
+    </div>
+</section>
+
+<section class="section about" id="about">
+    <h2>About Vantix Studios</h2>
+    <p>We are building a creative digital brand focused on publishing, innovation, digital products and connecting people with ideas.</p>
+    <h3 style="color:#e8b84b; margin-top:25px;">CREATE. PUBLISH. INSPIRE.</h3>
+</section>
+
+<footer>
+    <p>© 2026 Vantix Studios. All Rights Reserved.</p>
+    <p>Dream Big. Create More.</p>
+</footer>
+
+</body>
+</html>
