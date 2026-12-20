@@ -182,6 +182,21 @@
   const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   console.log('Supabase connected!', SUPABASE_URL);
 </script>
-    
+   <script> async function loadBooks() {
+  const { data, error } = await supabaseClient.from('books').select('*');
+  if (error) { console.log(error); return; }
+  console.log('Books from Supabase:', data);
+  const grid = document.getElementById('booksGrid') || document.getElementById('grid');
+  if (!grid) return;
+  grid.innerHTML = data.map(b => `
+    <article style="background:white;padding:16px;border-radius:12px">
+      <h3>${b.title}</h3>
+      <p>by ${b.author}</p>
+      <p>${b.description || ''}</p>
+      <strong>KSh ${b.price}</strong>
+    </article>`).join('');
+}
+loadBooks();
+   </script>    
 </body>
 </html>
