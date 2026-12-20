@@ -182,21 +182,55 @@
   const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   console.log('Supabase connected!', SUPABASE_URL);
 </script>
-   <script> async function loadBooks() {
-  const { data, error } = await supabaseClient.from('books').select('*');
-  if (error) { console.log(error); return; }
+      async function loadBooks() {
+  const { data, error } = await supabaseClient
+    .from('books')
+    .select('*')
+    .order('id', { ascending: true });
+
+  if (error) {
+    console.error('Books loading error:', error);
+    return;
+  }
+
   console.log('Books from Supabase:', data);
-  const grid = document.getElementById('booksGrid') || document.getElementById('grid');
+
+  const grid = document.getElementById('booksGrid')
+    || document.getElementById('grid');
+
   if (!grid) return;
-  grid.innerHTML = data.map(b => `
-    <article style="background:white;padding:16px;border-radius:12px">
-      <h3>${b.title}</h3>
-      <p>by ${b.author}</p>
-      <p>${b.description || ''}</p>
-      <strong>KSh ${b.price}</strong>
-    </article>`).join('');
+
+  grid.innerHTML = data.map(book => `
+    <article style="
+      background:white;
+      padding:20px;
+      border-radius:12px;
+      margin-bottom:16px;
+      color:#222;
+    ">
+      <h3>${book.title}</h3>
+      <p>Author: ${book.author}</p>
+      <p>${book.description || ''}</p>
+      <p>Platform: ${book.platform}</p>
+      <p>ASIN: ${book.asin || 'Not available'}</p>
+      <p>Status: ${book.status}</p>
+      <strong>
+        ${book.price != null
+          ? `${book.currency || 'USD'} ${book.price}`
+          : 'Price not entered'}
+      </strong>
+      <p>
+        <a href="https://www.amazon.com/dp/${encodeURIComponent(book.asin)}"
+           target="_blank"
+           rel="noopener noreferrer">
+          View on Amazon
+        </a>
+      </p>
+    </article>
+  `).join('');
 }
+
 loadBooks();
-   </script>    
+ </script>    
 </body>
 </html>
