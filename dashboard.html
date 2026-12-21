@@ -57,6 +57,37 @@ button {
   margin: 12px 0;
   overflow-wrap: anywhere;
 }
+  .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  background: #1c2235;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #414b63;
+}
+
+.stat-card h3 {
+  color: #aeb5c7;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.stat-card .number {
+  color: #d6ad55;
+  font-size: 30px;
+  font-weight: bold;
+}
+
+@media (max-width: 600px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 #message { color: #efc875; }
 </style>
 </head>
