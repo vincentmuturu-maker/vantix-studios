@@ -3,180 +3,610 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Vantix Studios | Admin Dashboard</title>
+<title>Vantix Studios | Publishing Dashboard</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
+:root {
+  --bg: #101322;
+  --sidebar: #171d30;
+  --panel: #1c2235;
+  --card: #252e45;
+  --gold: #d6ad55;
+  --white: #ffffff;
+  --muted: #aeb5c7;
+  --border: #414b63;
+}
+
 * { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
-  padding: 20px;
-  background: #101322;
-  color: white;
+  background: var(--bg);
+  color: var(--white);
   font-family: Arial, sans-serif;
 }
-.container { max-width: 950px; margin: auto; }
-header {
+
+button, input, textarea, select {
+  font: inherit;
+}
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: 245px;
+  background: var(--sidebar);
+  padding: 25px 16px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  border-right: 1px solid var(--border);
+}
+
+.brand {
+  color: var(--gold);
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  padding: 8px 10px 28px;
+}
+
+.brand small {
+  display: block;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: normal;
+  letter-spacing: 2px;
+  margin-top: 7px;
+}
+
+.nav-title {
+  color: #7f8aa4;
+  font-size: 11px;
+  padding: 15px 10px 8px;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  display: block;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 13px 12px;
+  border-radius: 8px;
+  margin: 4px 0;
+  transition: .2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--gold);
+  background: #293149;
+}
+
+.sidebar-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 30px;
+  padding-top: 18px;
+}
+
+.main {
+  margin-left: 245px;
+  width: calc(100% - 245px);
+  padding: 28px;
+  max-width: 1600px;
+}
+
+.topbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
   gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
 }
-h1 { color: #d6ad55; }
-.panel {
-  background: #1c2235;
-  padding: 22px;
-  border-radius: 12px;
-  margin: 20px 0;
+
+.topbar h1 {
+  color: var(--gold);
+  font-size: 25px;
+  margin: 0;
 }
-input, textarea, select {
-  width: 100%;
-  padding: 12px;
-  margin: 8px 0 15px;
-  border-radius: 7px;
-  border: 1px solid #414b63;
-  background: #10182a;
-  color: white;
+
+.topbar p {
+  color: var(--muted);
+  margin: 7px 0 0;
 }
+
 button {
-  padding: 12px 18px;
-  margin: 5px;
-  border: 0;
-  border-radius: 7px;
-  background: #d6ad55;
+  background: var(--gold);
   color: #101322;
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
   font-weight: bold;
   cursor: pointer;
 }
-.book {
-  background: #273047;
-  padding: 18px;
-  border-radius: 10px;
-  margin: 12px 0;
-  overflow-wrap: anywhere;
+
+button:hover { opacity: .88; }
+
+.logout {
+  background: #343d53;
+  color: white;
 }
-  .stats-grid {
+
+.section {
+  margin-bottom: 35px;
+  scroll-margin-top: 20px;
+}
+
+.section-heading {
+  margin-bottom: 16px;
+}
+
+.section-heading h2 {
+  margin: 0 0 7px;
+  font-size: 21px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+.stats-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin: 25px 0;
+  gap: 16px;
 }
 
 .stat-card {
-  background: #1c2235;
-  padding: 20px;
+  background: var(--panel);
+  padding: 21px;
+  border: 1px solid var(--border);
   border-radius: 12px;
-  border: 1px solid #414b63;
 }
 
 .stat-card h3 {
-  color: #aeb5c7;
-  font-size: 14px;
-  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: normal;
+  margin: 0 0 13px;
 }
 
 .stat-card .number {
-  color: #d6ad55;
+  color: var(--gold);
   font-size: 30px;
   font-weight: bold;
 }
 
-@media (max-width: 600px) {
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.panel {
+  background: var(--panel);
+  padding: 23px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 18px;
 }
-#message { color: #efc875; }
+
+.panel h3 {
+  margin-top: 0;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 16px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: #10182a;
+  color: white;
+}
+
+label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 90px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 18px;
+}
+
+.book {
+  background: var(--card);
+  padding: 19px;
+  border-radius: 10px;
+  margin: 13px 0;
+  overflow-wrap: anywhere;
+}
+
+.book h3 {
+  color: var(--gold);
+  margin: 0 0 12px;
+}
+
+.book p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.book button {
+  margin: 5px 5px 0 0;
+}
+
+.delete-button {
+  background: #a94444;
+  color: white;
+}
+
+.book-status {
+  display: inline-block;
+  background: #35415a;
+  color: var(--gold);
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.book-tools {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.book-tools input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.marketing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.marketing-card {
+  background: var(--card);
+  border-radius: 10px;
+  padding: 19px;
+}
+
+.marketing-card h3 {
+  color: var(--gold);
+}
+
+.marketing-card p,
+.muted {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.marketing-card a {
+  display: inline-block;
+  color: var(--gold);
+  margin-top: 8px;
+  text-decoration: none;
+}
+
+.marketing-card a:hover {
+  text-decoration: underline;
+}
+
+.checklist {
+  list-style: none;
+  padding: 0;
+}
+
+.checklist li {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+}
+
+.checklist input {
+  width: auto;
+  margin: 0 10px 0 0;
+  accent-color: var(--gold);
+}
+
+#message {
+  color: var(--gold);
+  margin-top: 12px;
+}
+
+.footer {
+  color: #7f8aa4;
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 950px) {
+  .sidebar { width: 205px; }
+  .main {
+    margin-left: 205px;
+    width: calc(100% - 205px);
+    padding: 20px;
+  }
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 650px) {
+  .app { display: block; }
+
+  .sidebar {
+    position: relative;
+    width: 100%;
+    padding: 14px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand { padding: 8px 8px 13px; }
+
+  .nav-title, .sidebar-footer { display: none; }
+
+  .nav-link {
+    display: inline-block;
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .main {
+    margin: 0;
+    width: 100%;
+    padding: 18px;
+  }
+
+  .stats-grid { gap: 10px; }
+  .stat-card { padding: 15px; }
+  .stat-card .number { font-size: 25px; }
+  .form-grid, .marketing-grid { grid-template-columns: 1fr; }
+  .topbar h1 { font-size: 21px; }
+}
 </style>
 </head>
 
 <body>
-<div class="container">
 
-<header>
-  <h1>VANTIX STUDIOS</h1>
-  <button id="logoutBtn">Logout</button>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    VANTIX STUDIOS
+    <small>PUBLISHING MANAGEMENT</small>
+  </div>
+
+  <div class="nav-title">MAIN MENU</div>
+  <a class="nav-link active" href="#overview">Dashboard</a>
+  <a class="nav-link" href="#books">Our Books</a>
+  <a class="nav-link" href="#add-book">Add New Book</a>
+
+  <div class="nav-title">GROWTH</div>
+  <a class="nav-link" href="#marketing">Marketing</a>
+  <a class="nav-link" href="#publishing">Publishing Checklist</a>
+
+  <div class="sidebar-footer">
+    <a class="nav-link" href="#" id="sidebarLogout">Log Out</a>
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div>
+    <h1>Publishing Dashboard</h1>
+    <p>Welcome to your Vantix Studios workspace.</p>
+  </div>
+  <button class="logout" id="logoutBtn">Logout</button>
 </header>
 
-<h2>Publishing Management Dashboard</h2>
-<p>Manage your Vantix Studios publications.</p>
-<div class="stats-grid">
-  <div class="stat-card">
-    <h3>Total Books</h3>
-    <div class="number" id="totalBooks">0</div>
+<section class="section" id="overview">
+  <div class="section-heading">
+    <h2>Overview</h2>
+    <p>Your publishing activity at a glance.</p>
   </div>
 
-  <div class="stat-card">
-    <h3>Published</h3>
-    <div class="number" id="publishedBooks">0</div>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <h3>Total Books</h3>
+      <div class="number" id="totalBooks">0</div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Published</h3>
+      <div class="number" id="publishedBooks">0</div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Drafts</h3>
+      <div class="number" id="draftBooks">0</div>
+    </div>
+
+    <div class="stat-card">
+      <h3>Platforms</h3>
+      <div class="number" id="platformCount">0</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="books">
+  <div class="section-heading">
+    <h2>Our Books</h2>
+    <p>View and manage your publications.</p>
   </div>
 
-  <div class="stat-card">
-    <h3>Drafts</h3>
-    <div class="number" id="draftBooks">0</div>
+  <div class="panel">
+    <div class="book-tools">
+      <input id="bookSearch" placeholder="Search books by title or author...">
+    </div>
+    <div id="booksList">Loading books...</div>
+  </div>
+</section>
+
+<section class="section" id="add-book">
+  <div class="section-heading">
+    <h2>Add a New Book</h2>
+    <p>Add a publication to your Vantix Studios library.</p>
   </div>
 
-  <div class="stat-card">
-    <h3>Platforms</h3>
-    <div class="number" id="platformCount">0</div>
+  <div class="panel">
+    <form id="bookForm">
+
+      <div class="form-grid">
+        <div>
+          <label for="title">Book title</label>
+          <input id="title" required>
+        </div>
+
+        <div>
+          <label for="author">Author</label>
+          <input id="author" value="Alex M. Rivers" required>
+        </div>
+
+        <div>
+          <label for="platform">Platform</label>
+          <input id="platform" value="Amazon KDP">
+        </div>
+
+        <div>
+          <label for="asin">ASIN</label>
+          <input id="asin">
+        </div>
+
+        <div>
+          <label for="price">Price</label>
+          <input id="price" type="number" step="0.01" min="0">
+        </div>
+
+        <div>
+          <label for="currency">Currency</label>
+          <select id="currency">
+            <option value="USD">USD</option>
+            <option value="KES">KES</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="status">Publishing status</label>
+      <select id="status">
+        <option value="Published">Published</option>
+        <option value="Draft">Draft</option>
+        <option value="In Progress">In Progress</option>
+      </select>
+
+      <label for="description">Description</label>
+      <textarea id="description" rows="4"></textarea>
+
+      <button type="submit">Add Book</button>
+      <p id="message"></p>
+    </form>
   </div>
-</div>
-<div class="panel">
-  <h2>Add a New Book</h2>
+</section>
 
-  <form id="bookForm">
-    <label>Book title</label>
-    <input id="title" required>
+<section class="section" id="marketing">
+  <div class="section-heading">
+    <h2>Marketing Centre</h2>
+    <p>Promote your books and grow your audience.</p>
+  </div>
 
-    <label>Author</label>
-    <input id="author" value="Alex M. Rivers" required>
+  <div class="marketing-grid">
 
-    <label>Platform</label>
-    <input id="platform" value="Amazon KDP">
+    <div class="marketing-card">
+      <h3>Instagram</h3>
+      <p>Share book covers, reading tips, reels and promotional posts.</p>
+      <a href="https://www.instagram.com/" target="_blank" rel="noopener">Open Instagram →</a>
+    </div>
 
-    <label>ASIN</label>
-    <input id="asin">
+    <div class="marketing-card">
+      <h3>Pinterest</h3>
+      <p>Create book pins and direct readers to your Amazon publications.</p>
+      <a href="https://www.pinterest.com/" target="_blank" rel="noopener">Open Pinterest →</a>
+    </div>
 
-    <label>Price</label>
-    <input id="price" type="number" step="0.01" min="0">
+    <div class="marketing-card">
+      <h3>Facebook</h3>
+      <p>Build a community and share your publishing announcements.</p>
+      <a href="https://www.facebook.com/" target="_blank" rel="noopener">Open Facebook →</a>
+    </div>
 
-    <label>Currency</label>
-    <select id="currency">
-      <option value="USD">USD</option>
-      <option value="KES">KES</option>
-    </select>
+    <div class="marketing-card">
+      <h3>YouTube</h3>
+      <p>Publish book trailers, Shorts and useful videos for readers.</p>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener">Open YouTube →</a>
+    </div>
 
-    <label>Status</label>
-    <select id="status">
-      <option value="Published">Published</option>
-      <option value="Draft">Draft</option>
-      <option value="In Progress">In Progress</option>
-    </select>
+  </div>
 
-    <label>Description</label>
-    <textarea id="description" rows="3"></textarea>
+  <div class="panel" style="margin-top:18px">
+    <h3>Promotional Caption Builder</h3>
+    <p class="muted">Prepare a simple promotional message for your next book.</p>
 
-    <button type="submit">Add Book</button>
-  </form>
+    <label for="promoTitle">Book title</label>
+    <input id="promoTitle" placeholder="Enter your book title">
 
-  <p id="message"></p>
-</div>
+    <label for="promoDescription">Short description</label>
+    <textarea id="promoDescription" placeholder="Tell readers what your book offers..."></textarea>
 
-<div class="panel">
-  <h2>Our Books</h2>
-  <div id="booksList">Loading books...</div>
-</div>
+    <label for="promoLink">Purchase link</label>
+    <input id="promoLink" placeholder="Paste your Amazon book link">
 
+    <button type="button" id="copyPromo">Copy Promotional Caption</button>
+    <p id="promoMessage" class="muted"></p>
+  </div>
+</section>
+
+<section class="section" id="publishing">
+  <div class="section-heading">
+    <h2>Publishing Checklist</h2>
+    <p>Use this checklist when preparing your next publication.</p>
+  </div>
+
+  <div class="panel">
+    <ul class="checklist">
+      <li><label><input type="checkbox"> Choose and research a book topic</label></li>
+      <li><label><input type="checkbox"> Prepare the manuscript</label></li>
+      <li><label><input type="checkbox"> Edit and proofread the manuscript</label></li>
+      <li><label><input type="checkbox"> Design the book cover</label></li>
+      <li><label><input type="checkbox"> Format the ebook</label></li>
+      <li><label><input type="checkbox"> Upload to Amazon KDP</label></li>
+      <li><label><input type="checkbox"> Publish and verify the book listing</label></li>
+      <li><label><input type="checkbox"> Prepare social media promotions</label></li>
+    </ul>
+    <p class="muted">Checklist selections are temporary and reset when the page is reloaded.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  Vantix Studios · Dream. Create. Publish.
+</footer>
+
+</main>
 </div>
 
 <script>
 const SUPABASE_URL =
   'https://jmrpcufcklmgfrolwldg.supabase.co';
 
-// Copy your existing Supabase publishable key from index.html.
-const SUPABASE_KEY = 'sb_publishable_c1NhnPKam3enYrkqOViRKg_5ty3UvA2';
+const SUPABASE_KEY =
+  'sb_publishable_c1NhnPKam3enYrkqOViRKg_5ty3UvA2';
 
 const ADMIN_UID = '916c1107-43b0-426f-95e5-b61e00f15b7e';
 
@@ -187,6 +617,8 @@ const supabaseClient = supabase.createClient(
 
 const message = document.getElementById('message');
 const booksList = document.getElementById('booksList');
+
+let allBooks = [];
 
 async function checkAdmin() {
   const { data, error } = await supabaseClient.auth.getUser();
@@ -199,14 +631,19 @@ async function checkAdmin() {
 
   return true;
 }
+
 function updateStatistics(data) {
   document.getElementById('totalBooks').textContent = data.length;
 
   document.getElementById('publishedBooks').textContent =
-    data.filter(book => (book.status || '').toLowerCase() === 'published').length;
+    data.filter(book =>
+      (book.status || '').toLowerCase() === 'published'
+    ).length;
 
   document.getElementById('draftBooks').textContent =
-    data.filter(book => (book.status || '').toLowerCase() === 'draft').length;
+    data.filter(book =>
+      (book.status || '').toLowerCase() === 'draft'
+    ).length;
 
   const platforms = new Set(
     data.map(book => (book.platform || '').trim()).filter(Boolean)
@@ -214,20 +651,14 @@ function updateStatistics(data) {
 
   document.getElementById('platformCount').textContent = platforms.size;
 }
-async function loadBooks() {
-  const { data, error } = await supabaseClient
-    .from('books')
-    .select('*')
-    .order('id', { ascending: true });
 
-  if (error) {
-    booksList.textContent = 'Could not load books: ' + error.message;
+function renderBooks(data) {
+  booksList.replaceChildren();
+
+  if (!data || data.length === 0) {
+    booksList.textContent = 'No books found.';
     return;
   }
-  
-updateStatistics(data || []);
-  
-  booksList.replaceChildren();
 
   data.forEach(book => {
     const card = document.createElement('div');
@@ -236,11 +667,20 @@ updateStatistics(data || []);
     const title = document.createElement('h3');
     title.textContent = book.title || 'Untitled';
 
+    const status = document.createElement('span');
+    status.className = 'book-status';
+    status.textContent = book.status || 'No status';
+
     const details = document.createElement('p');
     details.textContent =
       'Author: ' + (book.author || '') +
-      ' | ASIN: ' + (book.asin || 'Not entered') +
-      ' | Status: ' + (book.status || '');
+      ' | Platform: ' + (book.platform || '') +
+      ' | ASIN: ' + (book.asin || 'Not entered');
+
+    const price = document.createElement('p');
+    price.textContent = book.price == null
+      ? 'Price: Not entered'
+      : 'Price: ' + book.price + ' ' + (book.currency || '');
 
     const description = document.createElement('p');
     description.textContent = book.description || '';
@@ -251,16 +691,55 @@ updateStatistics(data || []);
 
     const deleteButton = document.createElement('button');
     deleteButton.textContent = 'Delete';
+    deleteButton.className = 'delete-button';
     deleteButton.onclick = () => deleteBook(book.id);
 
-    card.append(title, details, description, editButton, deleteButton);
+    card.append(
+      title,
+      status,
+      details,
+      price,
+      description,
+      editButton,
+      deleteButton
+    );
+
     booksList.appendChild(card);
   });
-
-  if (data.length === 0) {
-    booksList.textContent = 'No books found.';
-  }
 }
+
+async function loadBooks() {
+  booksList.textContent = 'Loading books...';
+
+  const { data, error } = await supabaseClient
+    .from('books')
+    .select('*')
+    .order('id', { ascending: true });
+
+  if (error) {
+    booksList.textContent = 'Could not load books: ' + error.message;
+    return;
+  }
+
+  allBooks = data || [];
+
+  updateStatistics(allBooks);
+  renderBooks(allBooks);
+}
+
+document.getElementById('bookSearch').addEventListener(
+  'input',
+  function() {
+    const term = this.value.trim().toLowerCase();
+
+    const filtered = allBooks.filter(book =>
+      (book.title || '').toLowerCase().includes(term) ||
+      (book.author || '').toLowerCase().includes(term)
+    );
+
+    renderBooks(filtered);
+  }
+);
 
 async function editBook(book) {
   const newTitle = prompt('Book title:', book.title);
@@ -270,6 +749,7 @@ async function editBook(book) {
     'Book description:',
     book.description || ''
   );
+
   if (newDescription === null) return;
 
   const { error } = await supabaseClient
@@ -334,22 +814,67 @@ document.getElementById('bookForm').addEventListener(
       this.reset();
       document.getElementById('author').value = 'Alex M. Rivers';
       document.getElementById('platform').value = 'Amazon KDP';
-      loadBooks();
+      await loadBooks();
     }
   }
 );
 
-document.getElementById('logoutBtn').addEventListener(
+async function logout() {
+  await supabaseClient.auth.signOut();
+  window.location.replace('login.html');
+}
+
+document.getElementById('logoutBtn').addEventListener('click', logout);
+document.getElementById('sidebarLogout').addEventListener('click', function(event) {
+  event.preventDefault();
+  logout();
+});
+
+document.getElementById('copyPromo').addEventListener(
   'click',
-  async () => {
-    await supabaseClient.auth.signOut();
-    window.location.replace('login.html');
+  async function() {
+    const title = document.getElementById('promoTitle').value.trim();
+    const description = document.getElementById('promoDescription').value.trim();
+    const link = document.getElementById('promoLink').value.trim();
+
+    if (!title || !description) {
+      document.getElementById('promoMessage').textContent =
+        'Please enter the book title and description first.';
+      return;
+    }
+
+    const caption =
+      'Discover ' + title + '!\n\n' +
+      description + '\n\n' +
+      (link ? 'Get your copy here: ' + link + '\n\n' : '') +
+      '#VantixStudios #Books #Reading';
+
+    try {
+      await navigator.clipboard.writeText(caption);
+      document.getElementById('promoMessage').textContent =
+        'Caption copied. You can now paste it into your social media post.';
+    } catch (error) {
+      document.getElementById('promoMessage').textContent =
+        'Copy was unavailable. Please select and copy your caption manually.';
+    }
   }
 );
 
+document.querySelectorAll('.nav-link[href^="#"]').forEach(link => {
+  link.addEventListener('click', function() {
+    document.querySelectorAll('.nav-link').forEach(item =>
+      item.classList.remove('active')
+    );
+    this.classList.add('active');
+  });
+});
+
 (async function startDashboard() {
   const authorised = await checkAdmin();
-  if (authorised) loadBooks();
+
+  if (authorised) {
+    await loadBooks();
+  }
 })();
 </script>
 
