@@ -177,12 +177,14 @@
     });
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const SUPABASE_URL = 'htpps://jmrpcufcklmgfrolwldg.supabase.co';
+  const SUPABASE_URL = 'https://jmrpcufcklmgfrolwldg.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_c1NhnPKam3enYrkqOViRKg_5ty3UvA2';
   const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   console.log('Supabase connected!', SUPABASE_URL);
 </script>
-      async function loadBooks() {
+    
+<script>    
+ async function loadBooks() {
   const { data, error } = await supabaseClient
     .from('books')
     .select('*')
@@ -231,6 +233,8 @@
 }
 
 loadBooks();
- </script>    
+    
+</script>
+    
 </body>
 </html>
