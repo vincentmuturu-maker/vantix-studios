@@ -102,7 +102,27 @@ button {
 
 <h2>Publishing Management Dashboard</h2>
 <p>Manage your Vantix Studios publications.</p>
+<div class="stats-grid">
+  <div class="stat-card">
+    <h3>Total Books</h3>
+    <div class="number" id="totalBooks">0</div>
+  </div>
 
+  <div class="stat-card">
+    <h3>Published</h3>
+    <div class="number" id="publishedBooks">0</div>
+  </div>
+
+  <div class="stat-card">
+    <h3>Drafts</h3>
+    <div class="number" id="draftBooks">0</div>
+  </div>
+
+  <div class="stat-card">
+    <h3>Platforms</h3>
+    <div class="number" id="platformCount">0</div>
+  </div>
+</div>
 <div class="panel">
   <h2>Add a New Book</h2>
 
@@ -179,7 +199,21 @@ async function checkAdmin() {
 
   return true;
 }
+function updateStatistics(data) {
+  document.getElementById('totalBooks').textContent = data.length;
 
+  document.getElementById('publishedBooks').textContent =
+    data.filter(book => (book.status || '').toLowerCase() === 'published').length;
+
+  document.getElementById('draftBooks').textContent =
+    data.filter(book => (book.status || '').toLowerCase() === 'draft').length;
+
+  const platforms = new Set(
+    data.map(book => (book.platform || '').trim()).filter(Boolean)
+  );
+
+  document.getElementById('platformCount').textContent = platforms.size;
+}
 async function loadBooks() {
   const { data, error } = await supabaseClient
     .from('books')
@@ -190,7 +224,9 @@ async function loadBooks() {
     booksList.textContent = 'Could not load books: ' + error.message;
     return;
   }
-
+  
+updateStatistics(data || []);
+  
   booksList.replaceChildren();
 
   data.forEach(book => {
