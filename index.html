@@ -3,56 +3,502 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="theme-color" content="#080d19">
-    <meta name="description" content="Vantix Studios brings together publishing, online shopping, digital products and creative ideas.">
+    <meta name="description" content="Discover Vantix Studios books, digital products, creative ideas and online shopping.">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Vantix Studios">
+
     <link rel="manifest" href="./manifest.webmanifest">
     <link rel="icon" href="./icons/icon-192.png" type="image/png">
     <link rel="apple-touch-icon" href="./icons/icon-192.png">
+
     <title>Vantix Studios | Create. Publish. Inspire.</title>
+
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: Arial, sans-serif; background: #080d19; color: #ffffff; line-height: 1.6; }
-        header { display: flex; justify-content: space-between; align-items: center; padding: 22px 7%; background: #101827; border-bottom: 1px solid #26334a; }
-        .logo { color: #e8b84b; font-size: 23px; font-weight: bold; letter-spacing: 2px; }
-        nav { display: flex; gap: 22px; }
-        nav a { color: white; text-decoration: none; font-size: 14px; }
-        nav a:hover { color: #e8b84b; }
-        .hero { padding: 110px 8%; min-height: 480px; display: flex; flex-direction: column; justify-content: center; background: linear-gradient(120deg, #080d19, #172a49); }
-        .hero h1 { font-size: clamp(36px, 6vw, 65px); max-width: 750px; line-height: 1.15; margin-bottom: 22px; }
-        .hero h1 span { color: #e8b84b; }
-        .hero p { max-width: 600px; color: #c3ccdc; font-size: 17px; }
-        .btn { display: inline-block; background: #e8b84b; color: #080d19; padding: 13px 24px; border-radius: 5px; text-decoration: none; font-weight: bold; margin-top: 25px; width: fit-content; border: 0; cursor: pointer; font-size: 15px; }
-        .install-btn { display: none; margin: 12px 0 0 7%; }
-        .install-note { color: #c3ccdc; font-size: 13px; margin: 8px 7% 0; }
-        .section { padding: 75px 8%; text-align: center; }
-        .section h2 { color: #e8b84b; font-size: 30px; margin-bottom: 12px; }
-        .intro { color: #aeb9cc; margin-bottom: 35px; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 22px; margin-top: 30px; }
-        .card { background: #131e30; border: 1px solid #293951; padding: 30px 22px; border-radius: 10px; text-align: left; transition: 0.2s; }
-        .card:hover { transform: translateY(-5px); border-color: #e8b84b; }
-        .card h3 { color: #e8b84b; margin-bottom: 12px; }
-        .card p { color: #b8c2d2; font-size: 14px; }
-        .card a { display: inline-block; margin-top: 18px; color: #e8b84b; text-decoration: none; }
-        .about { background: #101827; }
-        footer { padding: 35px 8%; text-align: center; color: #9ba8bc; border-top: 1px solid #293951; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080d19;
+            color: #ffffff;
+            line-height: 1.7;
+        }
+
+        :root {
+            --gold: #e8b84b;
+            --navy: #080d19;
+            --panel: #131e30;
+            --muted: #b8c2d2;
+        }
+
+        a {
+            transition: 0.2s ease;
+        }
+
+        /* HEADER */
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 7%;
+            background: #101827;
+            border-bottom: 1px solid #293951;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            color: var(--gold);
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            white-space: nowrap;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: var(--gold);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 510px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            background:
+                radial-gradient(circle at 80% 20%, #243b60 0%, transparent 35%),
+                linear-gradient(120deg, #080d19, #172a49);
+        }
+
+        .hero-content {
+            max-width: 780px;
+        }
+
+        .eyebrow {
+            color: var(--gold);
+            font-size: 13px;
+            letter-spacing: 3px;
+            font-weight: bold;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 6vw, 68px);
+            line-height: 1.15;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            max-width: 620px;
+            color: #c3ccdc;
+            font-size: 17px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--gold);
+            color: #080d19;
+            padding: 13px 25px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 25px;
+            border: 1px solid var(--gold);
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .install-btn {
+            display: none;
+            margin: 12px 7%;
+            cursor: pointer;
+        }
+
+        .install-note {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0 7%;
+        }
+
+        /* GENERAL SECTIONS */
+
+        .section {
+            padding: 85px 8%;
+            text-align: center;
+        }
+
+        .section h2 {
+            color: var(--gold);
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .intro {
+            color: #aeb9cc;
+            max-width: 650px;
+            margin: 0 auto 45px;
+        }
+
+        .gold-line {
+            width: 65px;
+            height: 3px;
+            background: var(--gold);
+            margin: 18px auto 25px;
+            border-radius: 5px;
+        }
+
+        /* BOOKS */
+
+        .publishing {
+            background: #0b1220;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 30px;
+            max-width: 1050px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .book-card {
+            background: linear-gradient(145deg, #17253a, #101827);
+            border: 1px solid #30415d;
+            border-radius: 15px;
+            padding: 28px;
+            display: flex;
+            gap: 25px;
+            align-items: center;
+            transition: 0.25s;
+            overflow: hidden;
+        }
+
+        .book-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        .book-cover-wrap {
+            width: 155px;
+            min-width: 155px;
+            height: 225px;
+            background: #202e45;
+            border-radius: 5px;
+            overflow: hidden;
+            box-shadow: 8px 10px 18px rgba(0,0,0,0.4);
+            position: relative;
+        }
+
+        .book-cover {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .cover-fallback {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 12px;
+            background: linear-gradient(145deg, #243d5b, #080d19);
+            border: 1px solid #b18a3d;
+        }
+
+        .cover-fallback.nature {
+            background: linear-gradient(145deg, #244c3c, #080d19);
+        }
+
+        .cover-fallback strong {
+            color: var(--gold);
+            font-size: 18px;
+            line-height: 1.3;
+        }
+
+        .cover-fallback small {
+            color: #ffffff;
+            font-size: 10px;
+            margin-top: 15px;
+        }
+
+        .book-info {
+            flex: 1;
+        }
+
+        .book-label {
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 2px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .book-info h3 {
+            font-size: 21px;
+            line-height: 1.3;
+            margin: 9px 0;
+            color: #ffffff;
+        }
+
+        .book-author {
+            color: var(--gold);
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .book-info p {
+            color: #b8c2d2;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .book-price {
+            font-size: 21px;
+            color: var(--gold);
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .book-price small {
+            color: #aeb9cc;
+            font-size: 11px;
+            font-weight: normal;
+        }
+
+        .book-button {
+            display: inline-block;
+            padding: 10px 17px;
+            background: var(--gold);
+            color: #080d19;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .book-button:hover {
+            background: #ffffff;
+        }
+
+        /* OTHER CARDS */
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 23px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid #293951;
+            padding: 32px 25px;
+            border-radius: 12px;
+            text-align: left;
+            transition: 0.25s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--gold);
+        }
+
+        .card-icon {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: var(--gold);
+            margin-bottom: 12px;
+            font-size: 19px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .card a {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .card a:hover {
+            color: #ffffff;
+        }
+
+        /* STORE */
+
+        .store {
+            background: #101827;
+        }
+
+        /* ABOUT */
+
+        .about {
+            background: linear-gradient(120deg, #101827, #172a49);
+        }
+
+        .about-content {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .about p {
+            color: #c3ccdc;
+        }
+
+        .tagline {
+            color: var(--gold);
+            margin-top: 25px;
+            letter-spacing: 3px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 40px 8%;
+            text-align: center;
+            color: #9ba8bc;
+            border-top: 1px solid #293951;
+            background: #080d19;
+        }
+
+        footer strong {
+            color: var(--gold);
+        }
+
+        /* MOBILE */
+
+        @media(max-width: 900px) {
+            .books-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         @media(max-width: 700px) {
-            header { flex-direction: column; gap: 18px; padding: 20px 5%; }
-            nav { flex-wrap: wrap; justify-content: center; gap: 14px 18px; }
-            nav a { font-size: 13px; }
-            .hero { padding: 75px 7%; min-height: 420px; }
-            .section { padding: 55px 7%; }
-            .install-btn { margin-left: 7%; }
+            header {
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .logo {
+                font-size: 20px;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px 17px;
+            }
+
+            nav a {
+                font-size: 13px;
+            }
+
+            .hero {
+                padding: 75px 7%;
+                min-height: 420px;
+            }
+
+            .section {
+                padding: 60px 6%;
+            }
+
+            .section h2 {
+                font-size: 28px;
+            }
+
+            .book-card {
+                padding: 18px;
+                gap: 17px;
+            }
+
+            .book-cover-wrap {
+                width: 115px;
+                min-width: 115px;
+                height: 175px;
+            }
+
+            .book-info h3 {
+                font-size: 17px;
+            }
+
+            .book-info p {
+                font-size: 12px;
+            }
+
+            .book-price {
+                font-size: 18px;
+            }
+        }
+
+        @media(max-width: 380px) {
+            .book-card {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .book-cover-wrap {
+                width: 160px;
+                height: 230px;
+            }
         }
     </style>
 </head>
+
 <body>
+
+<!-- HEADER -->
 
 <header>
     <div class="logo">VANTIX STUDIOS</div>
+
     <nav>
         <a href="#home">Home</a>
         <a href="#publishing">Publishing</a>
@@ -62,179 +508,353 @@
     </nav>
 </header>
 
-<button id="installButton" class="btn install-btn" type="button">Install Vantix Studios</button>
+<button id="installButton" class="btn install-btn" type="button">
+    Install Vantix Studios
+</button>
+
 <p id="installNote" class="install-note" aria-live="polite"></p>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
-    <h1>Welcome to <span>Vantix Studios</span></h1>
-    <p>A creative digital brand bringing together publishing, online shopping, digital products and creative ideas under one platform.</p>
-    <a href="#publishing" class="btn">Explore Vantix Studios</a>
-</section>
+    <div class="hero-content">
 
-<section class="section" id="publishing">
-    <h2>Our Publishing</h2>
-    <p class="intro">Discover our books and creative publications.</p>
-    <div class="grid">
-        <div class="card">
-            <h3>The First 30 Days</h3>
-            <p>A practical Beginners guide to building better money habits by Alex M. Rivers. Only $2.99 on Kindle.</p>
-            <a href="https://www.amazon.com/dp/B0HCP53HF3" target="_blank" rel="noopener">Discover Book →</a>
-        </div>
-        <div class="card">
-            <h3>The Hidden Wonders of Nature</h3>
-            <p>Discovering the Extraordinary Secrets of Life on Earth by Vantix Studios. Only $2.99 on Kindle.</p>
-            <a href="https://www.amazon.com/dp/B0HTZVJ59T" target="_blank" rel="noopener">Discover Book →</a>
-        </div>
+        <div class="eyebrow">WELCOME TO OUR CREATIVE WORLD</div>
+
+        <h1>
+            Ideas Become <span>Possibilities.</span>
+        </h1>
+
+        <p>
+            Vantix Studios is a growing digital brand bringing together
+            publishing, online shopping, digital products and creative
+            ideas. Discover our work and be part of our journey.
+        </p>
+
+        <a href="#publishing" class="btn">
+            Explore Our Books
+        </a>
+
     </div>
 </section>
 
-<section class="section" id="store">
+<!-- PUBLISHING -->
+
+<section class="section publishing" id="publishing">
+
+    <div class="eyebrow">VANTIX STUDIOS PUBLISHING</div>
+
+    <h2>Discover Our Books</h2>
+
+    <div class="gold-line"></div>
+
+    <p class="intro">
+        Explore our growing collection of digital publications.
+        Find inspiration, discover new ideas and enjoy your next read.
+    </p>
+
+    <div class="books-grid" id="booksGrid">
+
+        <!-- BOOK ONE -->
+
+        <article class="book-card">
+
+            <div class="book-cover-wrap">
+
+                <img
+                    class="book-cover"
+                    src="https://m.media-amazon.com/images/P/B0HCP53HF3.01._SCLZZZZZZZ_.jpg"
+                    alt="The First 30 Days book cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+
+                <div class="cover-fallback" style="display:none;">
+                    <strong>THE<br>FIRST<br>30 DAYS</strong>
+                    <small>ALEX M. RIVERS</small>
+                </div>
+
+            </div>
+
+            <div class="book-info">
+
+                <div class="book-label">Featured Publication</div>
+
+                <h3>The First 30 Days</h3>
+
+                <div class="book-author">By Alex M. Rivers</div>
+
+                <p>
+                    A practical beginner's guide to building better
+                    money habits and developing stronger financial
+                    discipline.
+                </p>
+
+                <div class="book-price">
+                    <span id="price-first">$2.99</span>
+                    <small>USD · Kindle</small>
+                </div>
+
+                <a
+                    class="book-button"
+                    href="https://www.amazon.com/dp/B0HCP53HF3"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Discover Book →
+                </a>
+
+            </div>
+        </article>
+
+        <!-- BOOK TWO -->
+
+        <article class="book-card">
+
+            <div class="book-cover-wrap">
+
+                <img
+                    class="book-cover"
+                    src="https://m.media-amazon.com/images/P/B0HTZVJ59T.01._SCLZZZZZZZ_.jpg"
+                    alt="The Hidden Wonders of Nature book cover"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                >
+
+                <div class="cover-fallback nature" style="display:none;">
+                    <strong>THE HIDDEN<br>WONDERS<br>OF NATURE</strong>
+                    <small>ALEX M. RIVERS</small>
+                </div>
+
+            </div>
+
+            <div class="book-info">
+
+                <div class="book-label">Nature Collection</div>
+
+                <h3>The Hidden Wonders of Nature</h3>
+
+                <div class="book-author">By Alex M. Rivers</div>
+
+                <p>
+                    Discovering the extraordinary secrets of life
+                    on Earth through the beauty and wonders of nature.
+                </p>
+
+                <div class="book-price">
+                    <span id="price-nature">$2.99</span>
+                    <small>USD · Kindle</small>
+                </div>
+
+                <a
+                    class="book-button"
+                    href="https://www.amazon.com/dp/B0HTZVJ59T"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Discover Book →
+                </a>
+
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<!-- STORE -->
+
+<section class="section store" id="store">
+
+    <div class="eyebrow">SHOP WITH US</div>
+
     <h2>Our Online Store</h2>
-    <p class="intro">Discover products from Vantix Studios.</p>
+
+    <div class="gold-line"></div>
+
+    <p class="intro">
+        Discover online shopping opportunities and products
+        through our selected shopping destination.
+    </p>
+
     <div class="grid">
+
         <div class="card">
-            <h3>Big Cartel</h3>
-            <p>Visit our online shopping store and explore our products.</p>
-            <a href="https://vincentmuturi694.bigcartel.com" target="_blank" rel="noopener">Visit Our Store →</a>
+
+            <div class="card-icon">🛍️</div>
+
+            <h3>Jiji Kenya</h3>
+
+            <p>
+                Explore products, electronics, accessories and
+                shopping opportunities through our Jiji destination.
+            </p>
+
+            <a
+                href="https://jforce.jumia.co.ke/s/gFUhLMj"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Visit Shopping Destination →
+            </a>
+
         </div>
-        <div class="card">
-            <h3>Jumia Deals</h3>
-            <p>Shop top deals on Jumia - phones, electronics and more at the best prices in Kenya.</p>
-            <a href="https://jforce.jumia.co.ke/s/gFUhLMj" target="_blank" rel="noopener">Shop on Jumia →</a>
-        </div>
+
     </div>
+
 </section>
+
+<!-- SOCIAL MEDIA -->
 
 <section class="section" id="social">
+
+    <div class="eyebrow">CONNECT WITH US</div>
+
     <h2>Find Us Online</h2>
-    <p class="intro">Follow our journey across digital platforms.</p>
+
+    <div class="gold-line"></div>
+
+    <p class="intro">
+        Follow Vantix Studios and stay connected with our
+        publishing, creative work and latest updates.
+    </p>
+
     <div class="grid">
+
         <div class="card">
+
+            <div class="card-icon">📸</div>
+
             <h3>Instagram</h3>
-            <p>Our brand updates and creative content.</p>
-            <a href="https://www.instagram.com/vi.nny9769" target="_blank" rel="noopener">Follow Us →</a>
+
+            <p>
+                Follow our brand updates, publications and creative content.
+            </p>
+
+            <a
+                href="https://www.instagram.com/vi.nny9769"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Follow Us →
+            </a>
+
         </div>
+
         <div class="card">
+
+            <div class="card-icon">📌</div>
+
             <h3>Pinterest</h3>
-            <p>Discover our ideas, designs and publications.</p>
-            <a href="https://pin.it/75fBcm3M5" target="_blank" rel="noopener">Explore Pinterest →</a>
+
+            <p>
+                Discover our ideas, designs, inspiration and publications.
+            </p>
+
+            <a
+                href="https://pin.it/75fBcm3M5"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Explore Pinterest →
+            </a>
+
         </div>
+
         <div class="card">
+
+            <div class="card-icon">▶️</div>
+
             <h3>YouTube</h3>
-            <p>Watch our videos and creative projects.</p>
-            <a href="https://youtube.com/@vincentmuturi6563" target="_blank" rel="noopener">Visit Channel →</a>
+
+            <p>
+                Watch our videos, creative projects and future publications.
+            </p>
+
+            <a
+                href="https://youtube.com/@vincentmuturi6563"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                Visit Channel →
+            </a>
+
         </div>
+
     </div>
+
 </section>
+
+<!-- ABOUT -->
 
 <section class="section about" id="about">
-    <h2>About Vantix Studios</h2>
-    <p>We are building a creative digital brand focused on publishing, innovation, digital products and connecting people with ideas.</p>
-    <h3 style="color:#e8b84b; margin-top:25px;">CREATE. PUBLISH. INSPIRE.</h3>
+
+    <div class="about-content">
+
+        <div class="eyebrow">OUR STORY</div>
+
+        <h2>About Vantix Studios</h2>
+
+        <div class="gold-line"></div>
+
+        <p>
+            Vantix Studios is a growing creative digital brand
+            focused on publishing, innovation, digital products
+            and connecting people with ideas.
+
+            We believe every great idea has the potential to
+            inspire, educate and create new possibilities.
+        </p>
+
+        <h3 class="tagline">
+            CREATE. PUBLISH. INSPIRE.
+        </h3>
+
+    </div>
+
 </section>
 
+<!-- FOOTER -->
+
 <footer>
+
+    <p>
+        <strong>VANTIX STUDIOS</strong>
+    </p>
+
     <p>© 2026 Vantix Studios. All Rights Reserved.</p>
+
     <p>Dream Big. Create More.</p>
+
 </footer>
 
+<!-- SERVICE WORKER -->
+
 <script>
-    // Register the service worker so the app can cache its main files for offline use.
     if ("serviceWorker" in navigator) {
         window.addEventListener("load", function () {
-            navigator.serviceWorker.register("./sw.js").catch(function (error) {
-                console.error("Service worker registration failed:", error);
-            });
+            navigator.serviceWorker.register("./sw.js")
+                .catch(function (error) {
+                    console.error(
+                        "Service worker registration failed:",
+                        error
+                    );
+                });
         });
     }
+</script>
 
-    // Show the install button only when the browser says installation is available.
-    let deferredInstallPrompt;
-    const installButton = document.getElementById("installButton");
-    const installNote = document.getElementById("installNote");
+<!-- INSTALL FEATURE -->
 
-    window.addEventListener("beforeinstallprompt", function (event) {
-        event.preventDefault();
-        deferredInstallPrompt = event;
-        installButton.style.display = "inline-block";
-        installNote.textContent = "Install Vantix Studios on your device.";
-    });
-
-    installButton.addEventListener("click", async function () {
-        if (!deferredInstallPrompt) {
-            installNote.textContent = "To install, use your browser menu and choose Install app or Add to Home screen.";
-            return;
-        }
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        installButton.style.display = "none";
-    });
-
-    window.addEventListener("appinstalled", function () {
-        installButton.style.display = "none";
-        installNote.textContent = "Vantix Studios has been installed. Welcome!";
-    });
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-  const SUPABASE_URL = 'https://jmrpcufcklmgfrolwldg.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_c1NhnPKam3enYrkqOViRKg_5ty3UvA2';
-  const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-  console.log('Supabase connected!', SUPABASE_URL);
-</script>
-    
-<script>    
- async function loadBooks() {
-  const { data, error } = await supabaseClient
-    .from('books')
-    .select('*')
-    .order('id', { ascending: true });
+    let deferredInstallPrompt;
 
-  if (error) {
-    console.error('Books loading error:', error);
-    return;
-  }
+    const installButton =
+        document.getElementById("installButton");
 
-  console.log('Books from Supabase:', data);
+    const installNote =
+        document.getElementById("installNote");
 
-  const grid = document.getElementById('booksGrid')
-    || document.getElementById('grid');
+    window.addEventListener(
+        "beforeinstallprompt",
+        function (event) {
 
-  if (!grid) return;
-
-  grid.innerHTML = data.map(book => `
-    <article style="
-      background:white;
-      padding:20px;
-      border-radius:12px;
-      margin-bottom:16px;
-      color:#222;
-    ">
-      <h3>${book.title}</h3>
-      <p>Author: ${book.author}</p>
-      <p>${book.description || ''}</p>
-      <p>Platform: ${book.platform}</p>
-      <p>ASIN: ${book.asin || 'Not available'}</p>
-      <p>Status: ${book.status}</p>
-      <strong>
-        ${book.price != null
-          ? `${book.currency || 'USD'} ${book.price}`
-          : 'Price not entered'}
-      </strong>
-      <p>
-        <a href="https://www.amazon.com/dp/${encodeURIComponent(book.asin)}"
-           target="_blank"
-           rel="noopener noreferrer">
-          View on Amazon
-        </a>
-      </p>
-    </article>
-  `).join('');
-}
-
-loadBooks();
-    
-</script>
-    
-</body>
-</html>
+            event.preventDefault();
